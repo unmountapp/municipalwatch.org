@@ -98,7 +98,7 @@
             city.replace(/[<>&"]/g, "") + '. Look for an email from us within one business day.</p></div>';
         } else {
           btn.disabled = false; btn.textContent = "Start my free pilot";
-          msg.innerHTML = 'That didn\'t go through. Please try again, or email <a class="underline" href="mailto:customercareblackaiser@gmail.com?subject=Free%20pilot">customercareblackaiser@gmail.com</a>.';
+          msg.innerHTML = 'That didn\'t go through. Please try again, or email <a class="underline" href="mailto:info@municipalwatch.org?subject=Free%20pilot">info@municipalwatch.org</a>.';
           msg.className = "text-sm text-center mt-3 text-red-600";
         }
       };
