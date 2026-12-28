@@ -19,3 +19,13 @@ This repo is public. Never write client names, emails or other private details i
    Pilot drafts are time-sensitive.
 6. If the note is missing or unclear, still check the labeled threads. Draft a reply
    to any unanswered pilot message, and tell Harry in the notification.
+
+## Page rules (check every run that edits the site)
+
+1. City page titles stay in this form, with no dates: `<City> City Council & Zoning Updates | Municipal Watch`
+   (Los Angeles: `Los Angeles Planning Hearings & Zoning Updates | Municipal Watch`). Dates go in the meta description.
+2. The homepage sample (marked `HOMEPAGE SAMPLE` in `index.html`) shows 3 upcoming items copied from the city
+   pages. When an item's date has passed, replace it with an upcoming one.
+3. When you refresh a city page, update its `<lastmod>` in `sitemap.xml`.
+4. If any city page's "Sample prepared" date is more than 30 days old, refresh the oldest one
+   as that day's website improvement.
