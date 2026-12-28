@@ -1,0 +1,25 @@
+# Tells Bing and other IndexNow search engines which pages to re-read after the site changes.
+name: Notify search engines
+on:
+  push:
+    branches: [main]
+    paths: ['*.html', 'sitemap.xml']
+permissions:
+  contents: read
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the site to publish
+        run: sleep 120
+      - name: Send page list
+        run: |
+          python3 - <<'PY' > body.json
+          import re, json
+          urls = re.findall(r'<loc>(.*?)</loc>', open('sitemap.xml').read())
+          key = 'cf599af868e554f6a17910e0c32239f3'
+          print(json.dumps({'host': 'municipalwatch.org', 'key': key,
+                            'keyLocation': f'https://municipalwatch.org/{key}.txt', 'urlList': urls}))
+          PY
+          curl -sS --fail-with-body -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' --data @body.json https://api.indexnow.org/indexnow

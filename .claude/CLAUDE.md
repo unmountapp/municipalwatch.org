@@ -29,3 +29,5 @@ This repo is public. Never write client names, emails or other private details i
 3. When you refresh a city page, update its `<lastmod>` in `sitemap.xml`.
 4. If any city page's "Sample prepared" date is more than 30 days old, refresh the oldest one
    as that day's website improvement.
+5. `calendar.html` is a public monthly calendar. When you refresh a city page, add its upcoming items there and
+   remove dates that have passed. On the first run of a month, update the month in its title, heading and descriptions.
